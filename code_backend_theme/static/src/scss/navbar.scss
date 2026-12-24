@@ -1,0 +1,99 @@
+// ---- Topbar ---------------------------------------------------------
+.o_web_client > header,
+.o_main_navbar {
+    background: var(--cb-surface) !important;
+    color: var(--cb-text) !important;
+}
+.o_main_navbar {
+    height: var(--cb-topbar-h);
+    min-height: var(--cb-topbar-h);
+    border-bottom: 1px solid var(--cb-border);
+    box-shadow: var(--cb-shadow-xs);
+    padding: 0 16px;
+    align-items: center;
+    z-index: 1010;
+}
+.o_main_navbar { display: flex; flex-wrap: nowrap; }
+.o_main_navbar .cb-menu-toggle { margin-right: 6px; flex-shrink: 0; }
+.o_main_navbar .o_menu_sections { min-width: 0; align-items: center; height: 100%; }
+
+.cb-menu-toggle {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 38px; height: 38px; border: 0; border-radius: 10px;
+    background: transparent; color: var(--cb-text-2); cursor: pointer;
+    transition: background 0.15s var(--cb-ease), color 0.15s var(--cb-ease);
+}
+.cb-menu-toggle:hover { background: var(--cb-primary-soft); color: var(--cb-primary); }
+
+.o_main_navbar .o_menu_brand {
+    color: var(--cb-text) !important;
+    font-weight: 700; letter-spacing: -0.01em;
+    padding: 0 12px 0 4px; background: transparent !important;
+}
+.o_main_navbar .o_menu_brand:hover { color: var(--cb-primary) !important; }
+
+// Section menu (Orders, Products, Reporting…)
+.o_main_navbar .o_menu_sections { background: transparent !important; flex-wrap: nowrap; gap: 2px; }
+.o_main_navbar .o_nav_entry,
+.o_main_navbar .o_menu_sections .dropdown-toggle,
+.o_main_navbar .o_menu_sections .o_nav_entry {
+    color: var(--cb-text-2) !important;
+    background: transparent !important;
+    border-radius: 8px;
+    font-weight: 500;
+    padding: 6px 12px; height: auto; line-height: 1.5;
+    transition: background 0.15s var(--cb-ease), color 0.15s var(--cb-ease);
+}
+.o_main_navbar .o_nav_entry:hover,
+.o_main_navbar .o_menu_sections .dropdown-toggle:hover,
+.o_main_navbar .o_menu_sections .show > .dropdown-toggle,
+.o_main_navbar .o_menu_sections .dropdown-toggle.show,
+.o_main_navbar .o_nav_entry.focus {
+    background: var(--cb-primary-soft) !important;
+    color: var(--cb-primary) !important;
+}
+.o_main_navbar .o_menu_sections .active, .o_main_navbar .o_menu_sections .o_nav_entry.active {
+    color: var(--cb-primary) !important; font-weight: 600;
+}
+
+// Systray
+.o_main_navbar .o_menu_systray { background: transparent !important; align-items: center; gap: 2px; height: 100%; }
+.o_main_navbar .o_menu_systray > * { color: var(--cb-text-2) !important; }
+.o_main_navbar .o_menu_systray .dropdown-toggle,
+.o_main_navbar .o_menu_systray .o_nav_entry,
+.o_main_navbar .o_menu_systray > div > a,
+.o_main_navbar .o_menu_systray button.dropdown-toggle {
+    color: var(--cb-text-2) !important;
+    background: transparent !important;
+    border-radius: 10px;
+    transition: background 0.15s var(--cb-ease), color 0.15s var(--cb-ease);
+}
+.o_main_navbar .o_menu_systray .dropdown-toggle:hover,
+.o_main_navbar .o_menu_systray .show > .dropdown-toggle,
+.o_main_navbar .o_menu_systray .dropdown-toggle.show,
+.o_main_navbar .o_menu_systray > div:hover > a {
+    background: var(--cb-primary-soft) !important;
+    color: var(--cb-primary) !important;
+}
+.o_main_navbar .o_menu_systray i,
+.o_main_navbar .o_menu_systray .fa { color: inherit !important; }
+.o_main_navbar .o_user_menu .oe_topbar_avatar,
+.o_main_navbar .o_user_menu img {
+    width: 32px; height: 32px; border-radius: 50% !important;
+    object-fit: cover; box-shadow: 0 0 0 2px var(--cb-primary-soft-2);
+}
+.o_main_navbar .badge, .o_main_navbar .o_notification_counter, .o-mail-MessagingMenu-counter {
+    background: var(--cb-primary) !important; color: #fff !important; border-radius: 999px; font-weight: 700;
+}
+
+// Section dropdown menus: plain, readable items (no grey header bars)
+.o_main_navbar .dropdown-menu .dropdown-header,
+.o_main_navbar .dropdown-menu .dropdown-header.bg-100,
+.o_main_navbar .o_more_dropdown_section_group {
+    background: transparent !important; color: var(--cb-muted) !important;
+ font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase;
+    padding: 10px 14px 4px; margin: 0;
+}
+.o_main_navbar .dropdown-menu .dropdown-item { padding-top: 7px; padding-bottom: 7px; }
+.o_main_navbar .o_menu_sections_more .dropdown-toggle { padding: 6px 10px; }
+.o_main_navbar .dropdown-menu { max-height: calc(100vh - 80px); overflow-y: auto; }

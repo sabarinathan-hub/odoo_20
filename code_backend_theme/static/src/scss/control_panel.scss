@@ -1,0 +1,56 @@
+.o_control_panel {
+    background: var(--cb-surface);
+    border-bottom: 1px solid var(--cb-border);
+    box-shadow: var(--cb-shadow-xs);
+    padding-top: 10px; padding-bottom: 10px;
+}
+.o_control_panel .breadcrumb { margin: 0; background: transparent; }
+.o_control_panel .breadcrumb-item, .o_control_panel .o_last_breadcrumb_item {
+ font-weight: 600; letter-spacing: -0.01em; color: var(--cb-text);
+}
+.o_control_panel .breadcrumb-item a { color: var(--cb-text-2) !important; font-weight: 500; }
+.o_control_panel .breadcrumb-item a:hover { color: var(--cb-primary) !important; }
+.o_control_panel .breadcrumb-item + .breadcrumb-item::before { color: var(--cb-muted); }
+
+// Search view
+.o_searchview {
+    background: var(--cb-surface-2);
+    border: 1px solid var(--cb-border) !important;
+    border-radius: 10px;
+    padding: 2px 6px;
+    transition: border-color 0.15s var(--cb-ease), box-shadow 0.15s var(--cb-ease), background 0.15s var(--cb-ease);
+}
+.o_searchview:focus-within {
+    background: var(--cb-surface);
+    border-color: var(--cb-primary) !important;
+    box-shadow: 0 0 0 3px var(--cb-primary-ring);
+}
+.o_searchview input.o_searchview_input,
+.o_searchview .o_searchview_input {
+    border: 0 !important; background: transparent !important; box-shadow: none !important;
+    color: var(--cb-text) !important;
+}
+.o_searchview .o_searchview_icon, .o_searchview .o_searchview_facet .o_searchview_facet_label { color: var(--cb-muted); }
+.o_searchview .o_searchview_facet { border-radius: 8px; overflow: hidden; margin: 2px 4px 2px 0; }
+.o_searchview .o_searchview_facet .o_searchview_facet_label {
+    background: var(--cb-primary) !important; color: #fff !important;
+}
+.o_searchview .o_searchview_facet .o_facet_values {
+    background: var(--cb-primary-soft) !important; color: var(--cb-primary-hover) !important; font-weight: 500;
+}
+.o_searchview .o_facet_remove { color: var(--cb-primary) !important; }
+
+// Filter / Group by / Favorites toggles
+.o_cp_searchview .o_searchview_dropdown_toggler,
+.o_control_panel .o_cp_bottom_right .btn,
+.o_control_panel .o_cp_switch_buttons .btn { border-radius: 9px; }
+.o_cp_switch_buttons .btn { color: var(--cb-text-2); border-color: var(--cb-border); background: var(--cb-surface); }
+.o_cp_switch_buttons .btn.active, .o_cp_switch_buttons .btn:hover { color: var(--cb-primary); background: var(--cb-primary-soft); border-color: var(--cb-primary-soft-2); }
+.o_pager_value { color: var(--cb-text); font-weight: 600; }
+.o_pager .btn { border-radius: 8px; }
+
+// Search panel (left filter bar)
+.o_search_panel { background: var(--cb-surface); border-right: 1px solid var(--cb-border); }
+.o_search_panel .o_search_panel_section_header { color: var(--cb-text); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+.o_search_panel .o_search_panel_section_icon { color: var(--cb-primary); }
+.o_search_panel .o_search_panel_category_value header.active, .o_search_panel li.active > header { color: var(--cb-primary); font-weight: 600; }

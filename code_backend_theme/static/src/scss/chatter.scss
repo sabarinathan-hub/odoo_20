@@ -1,0 +1,17 @@
+.o-mail-Chatter, .o_FormRenderer_chatterContainer { background: var(--cb-surface); }
+.o-mail-Chatter-topbar .btn { border-radius: 9px; }
+.o-mail-Chatter-topbar .btn.o-active, .o-mail-Chatter-topbar .btn:hover { color: var(--cb-primary); background: var(--cb-primary-soft); }
+.o-mail-Message-content, .o-mail-Message .o-mail-Message-body { border-radius: 14px; }
+.o-mail-Message.o-selfAuthored .o-mail-Message-content { background: var(--cb-primary-soft); color: var(--cb-text); }
+.o-mail-Message-author, .o-mail-Message-header strong { color: var(--cb-text); font-weight: 650; }
+.o-mail-Message-sidebar img, .o-mail-Message-avatar { border-radius: 50% !important; }
+.o-mail-Composer-input { border-radius: 12px !important; border: 1px solid var(--cb-border-strong) !important; background: var(--cb-surface) !important; }
+.o-mail-Composer-input:focus { border-color: var(--cb-primary) !important; box-shadow: 0 0 0 3px var(--cb-primary-ring) !important; }
+.o-mail-DateSection span, .o-mail-DateSection-label { background: var(--cb-surface-2); color: var(--cb-muted); border-radius: 999px; padding: 2px 12px; }
+.o-mail-Activity { border-radius: 12px; }
+// Discuss app
+.o-mail-Discuss { background: var(--cb-surface); }
+.o-mail-DiscussSidebar { background: var(--cb-surface-2); border-right: 1px solid var(--cb-border); }
+.o-mail-DiscussSidebar .o-mail-DiscussSidebarChannel.o-active, .o-mail-DiscussSidebar .o-mail-DiscussSidebar-item.o-active { background: var(--cb-primary-soft) !important; color: var(--cb-primary); font-weight: 600; }
+.o-mail-ChatWindow, .o-mail-ChatWindow-header { border-radius: 14px 14px 0 0; }
+.o-mail-ChatWindow-header { background: var(--cb-primary) !important; color: #fff; }

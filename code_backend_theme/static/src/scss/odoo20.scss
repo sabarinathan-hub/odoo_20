@@ -1,0 +1,118 @@
+// ======================================================================
+//  Odoo 20 specific adjustments: keeps the same look on the new markup
+// ======================================================================
+
+// Search bar: one rounded box, borderless input inside
+.o_control_panel .o_cp_searchview { border-radius: 10px !important; }
+.o_control_panel .o_searchview.form-control {
+    background-color: var(--cb-surface-2) !important;
+    border: 1px solid var(--cb-border) !important;
+    min-height: 36px; padding: 2px 8px;
+}
+.o_control_panel .o_searchview.form-control:focus-within {
+    background-color: var(--cb-surface) !important;
+    border-color: var(--cb-primary) !important;
+    box-shadow: 0 0 0 3px var(--cb-primary-ring) !important;
+}
+.o_control_panel .o_searchview input.o_searchview_input.o_input {
+    min-height: 0; height: auto; padding: 2px 4px;
+    background: transparent !important; box-shadow: none !important;
+}
+
+// Round icon buttons (actions menu, kanban card menu)
+.o_cp_action_menus .btn.btn-light,
+.o_kanban_record .o_dropdown_kanban .btn {
+    background: transparent; border-color: transparent; color: var(--cb-muted); box-shadow: none;
+}
+.o_cp_action_menus .btn.btn-light:hover,
+.o_kanban_record .o_dropdown_kanban .btn:hover { background: var(--cb-primary-soft); color: var(--cb-primary); }
+
+.o_form_view .o_form_sheet_bg .o_form_sheet { margin-top: 12px; }
+.cb-swatches { gap: 4px; }
+
+// Settings
+.o_form_view .settings_tab {
+    --settings__tab-bg--active: var(--cb-primary);
+}
+.o_form_view .settings_tab .tab { margin: 2px 8px; border-radius: 10px !important; }
+.o_form_view .settings_tab .tab.selected { color: #fff !important; box-shadow: 0 2px 8px var(--cb-primary-glow); }
+.o_form_view .app_settings_block h2 { --settings__title-bg: var(--cb-surface-2); color: var(--cb-text); font-weight: 700; }
+.o_form_view .o_setting_box .o_form_label { color: var(--cb-text); }
+
+// ---- Dark mode -------------------------------------------------------
+html[data-cb-theme="dark"] {
+    // Bootstrap runtime variables used by Odoo 20 components
+    --body-bg: var(--cb-surface);
+    --body-color: var(--cb-text);
+    --border-color: var(--cb-border);
+
+    .o_content, .o_kanban_renderer, .o_kanban_group { background-color: var(--cb-bg) !important; }
+    .o_kanban_header { background-color: var(--cb-bg) !important; }
+    .o_column_title, .o_kanban_counter, .o_animated_number { color: var(--cb-text) !important; }
+    .o_list_table thead, .o_list_table thead th { border-color: var(--cb-border) !important; }
+    .o_list_renderer .o_activity_color_default, .o_list_renderer .o_activity_btn i { color: var(--cb-muted); }
+    .settings, .settings_tab, .o_settings_container { background-color: var(--cb-surface) !important; color: var(--cb-text); }
+    .o_calendar_view .o_calendar_header, .o_calendar_view .o_calendar_wrapper,
+    .o_calendar_view .o_datetime_picker, .o_calendar_view .fc { background-color: var(--cb-surface); color: var(--cb-text); }
+    .o_bottom_sheet_body, .o_app_menu_sidebar { background-color: var(--cb-surface); color: var(--cb-text); }
+    .o-mail-Chatter-top, .o-mail-Thread, .o-mail-ChatWindow, .o-mail-DiscussContent { background-color: var(--cb-surface) !important; color: var(--cb-text); }
+}
+
+// Filter / Group By toggle: joined to the search box, with a visible chevron
+.o_control_panel .o_cp_searchview > .o_searchview { border-radius: 10px 0 0 10px !important; }
+.o_control_panel .o_searchview_dropdown_toggler.btn {
+    min-width: 36px; padding: 0 10px;
+    display: inline-flex; align-items: center; justify-content: center;
+    background-color: var(--cb-surface-2) !important; color: var(--cb-muted) !important;
+    border: 1px solid var(--cb-border) !important; border-left: 0 !important;
+    border-radius: 0 10px 10px 0 !important;
+}
+.o_control_panel .o_searchview_dropdown_toggler.btn:hover,
+.o_control_panel .o_searchview_dropdown_toggler.btn.show { color: var(--cb-primary) !important; background-color: var(--cb-primary-soft) !important; }
+.o_control_panel .o_searchview_dropdown_toggler.btn::after {
+    content: "" !important; display: inline-block !important; width: 7px; height: 7px; margin: -3px 0 0;
+    border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg);
+}
+html[data-cb-theme="dark"] .o_cp_action_menus .btn.btn-light:not(:hover) { background-color: transparent !important; }
+
+// Search input shares the line with filter chips instead of wrapping under them
+.o_control_panel .o_searchview input.o_searchview_input.o_input { width: 0 !important; min-width: 60px; flex: 1 1 60px; }
+
+// Dark mode: round button backdrop and the Discuss conversation list
+html[data-cb-theme="dark"] {
+    .o_btn_circle::before { background-color: transparent !important; border-color: transparent !important; }
+
+    .o-mail-MessagingMenu, .o-mail-MessagingMenu-navbar, .o-mail-DiscussApp-sidebarBgColor, .o-mail-MessagingMenuItem {
+        background-color: var(--cb-surface) !important; color: var(--cb-text) !important; border-color: var(--cb-border) !important;
+    }
+    .o-discuss-ellipsisButton { background-color: transparent !important; border-color: var(--cb-border) !important; color: var(--cb-text) !important; }
+    .o-mail-MessagingMenuItem:hover, .o-mail-MessagingMenuItem.o-active { background-color: var(--cb-row-hover) !important; }
+    .o-mail-MessagingMenu-tabIcon { background-color: var(--cb-surface-2) !important; }
+    .o-mail-MessagingMenu input.form-control { background-color: var(--cb-field-bg) !important; }
+}
+
+// Phones: keep the filter toggle beside the search box, don't clip short numbers
+@media (max-width: 767.98px) {
+    .o_control_panel .o_cp_searchview { flex-wrap: nowrap !important; }
+    .o_control_panel .o_cp_searchview > .o_searchview { flex: 1 1 0; min-width: 0; }
+    .o_form_view .o_field_float input.o_input, .o_form_view .o_field_percentpie input.o_input,
+    .o_form_view input.o_input[inputmode="decimal"] { padding-left: 6px; padding-right: 6px; }
+}
+
+// Dark mode: pivot values and chart card
+html[data-cb-theme="dark"] {
+    .o_pivot table td, .o_pivot table td * { color: var(--cb-text) !important; }
+    .o_graph_renderer .o_graph_canvas_container { background-color: #f1f3fb !important; }
+}
+
+// Dark mode: date picker header row and week numbers
+html[data-cb-theme="dark"] .o_datetime_picker * { --o-datetime-picker-bg: var(--cb-surface); }
+html[data-cb-theme="dark"] .o_datetime_picker .o_day_of_week_cell,
+html[data-cb-theme="dark"] .o_datetime_picker .o_week_number_cell {
+    background-color: var(--cb-surface-2) !important; color: var(--cb-muted) !important;
+}
+
+// Dark mode: no light strip below the chatter on long forms
+html[data-cb-theme="dark"] {
+    .o_form_renderer, .o_form_view_container, .o-mail-Form-chatter, .o-mail-ChatterContainer, .o-mail-Chatter { background-color: var(--cb-bg) !important; }
+}

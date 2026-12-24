@@ -1,0 +1,48 @@
+body,
+.o_web_client {
+    color: var(--cb-text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+.o_web_client { background-color: var(--cb-bg); }
+.o_action_manager { background-color: var(--cb-bg); }
+h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 { color: var(--cb-text); font-weight: 600; letter-spacing: -0.01em; }
+a { color: var(--cb-primary); text-decoration: none; }
+a:hover { color: var(--cb-primary-hover); }
+::selection { background: var(--cb-primary-soft-2); color: var(--cb-text); }
+
+// Slim modern scrollbars
+* { scrollbar-width: thin; scrollbar-color: var(--cb-scroll) transparent; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--cb-scroll); border-radius: 8px; border: 2px solid transparent; background-clip: content-box; }
+::-webkit-scrollbar-thumb:hover { background: var(--cb-scroll-hover); background-clip: content-box; border: 2px solid transparent; }
+
+// Layout shift for the persistent sidebar (desktop).
+// NB: in Odoo `.o_web_client` is the <body> element itself, so the offset
+// is driven by a CSS variable set from JS instead of a descendant selector.
+@media (min-width: 992px) {
+    .o_web_client { padding-left: var(--cb-sidebar-offset, 264px); transition: padding-left 0.22s var(--cb-ease); }
+}
+.o_loading, .o_loading_indicator { background-color: var(--cb-primary); }
+.progress, .o_progressbar .o_progress { border-radius: 999px; background-color: var(--cb-primary-soft-2); }
+.progress-bar, .o_progressbar .o_progress .o_progressbar_complete { background-color: var(--cb-primary); border-radius: 999px; }
+.badge { border-radius: 999px; font-weight: 600; padding: 0.35em 0.7em; }
+.alert { border-radius: var(--cb-radius); border: 1px solid transparent; box-shadow: var(--cb-shadow-xs); }
+.alert-info { background: #eff6ff; color: #1e40af; border-color: #dbeafe; }
+.alert-warning { background: #fffbeb; color: #92400e; border-color: #fde68a; }
+.alert-danger { background: #fef2f2; color: #991b1b; border-color: #fecaca; }
+.alert-success { background: #f0fdf4; color: #166534; border-color: #bbf7d0; }
+.o_notification { border-radius: var(--cb-radius) !important; box-shadow: var(--cb-shadow-lg) !important; border: 1px solid var(--cb-border) !important; overflow: hidden; }
+.o_nocontent_help, .o_view_nocontent { color: var(--cb-text-2); }
+.o_view_nocontent .o_view_nocontent_smiling_face::before { filter: hue-rotate(20deg); }
+.tooltip-inner { background: #1e2235; border-radius: 8px; padding: 6px 10px; }
+.fa-trash, .fa-trash-o, .oi[data-icon="delete"] { color: var(--cb-danger); }
+
+// Bootstrap "primary" utilities follow the selected accent colour
+.text-primary, a.text-primary { color: var(--cb-primary) !important; }
+.bg-primary, .text-bg-primary { background-color: var(--cb-primary) !important; color: #fff !important; }
+.border-primary { border-color: var(--cb-primary) !important; }
+.btn-outline-primary { color: var(--cb-primary); border-color: var(--cb-primary); }
+.btn-outline-primary:hover, .btn-outline-primary:active, .btn-outline-primary.active { background: var(--cb-primary); border-color: var(--cb-primary); color: #fff; }
+.link-primary { color: var(--cb-primary) !important; }

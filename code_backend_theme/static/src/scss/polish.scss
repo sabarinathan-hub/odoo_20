@@ -1,0 +1,90 @@
+// ======================================================================
+//  Sidebar brand and footer, plus form / list / kanban refinements
+// ======================================================================
+
+// ---- Sidebar: company brand ------------------------------------------
+.cb-sidebar-head { height: auto; min-height: 68px; padding: 10px 14px; }
+.cb-brand { flex: 1; gap: 11px; }
+.cb-brand-logo {
+    width: 44px; height: 44px; padding: 4px; border-radius: 12px; flex-shrink: 0; background: #fff;
+    display: flex; align-items: center; justify-content: center;
+    img { max-width: 100%; max-height: 100%; object-fit: contain; }
+}
+.cb-brand-name {
+    white-space: normal; line-height: 1.25; overflow: hidden;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+}
+.cb-sidebar-menu li { margin: 0; }
+.cb-app-link { padding-top: 6px; padding-bottom: 6px; }
+
+// ---- Sidebar: footer -------------------------------------------------
+.cb-sidebar-foot { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 12px 12px; }
+.cb-foot-btn {
+    position: relative; flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 9px 8px; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 10px;
+    background: rgba(255, 255, 255, 0.05); color: var(--cb-sidebar-text) !important;
+    font-weight: 600; text-decoration: none !important;
+}
+.cb-foot-btn:hover { background: rgba(255, 255, 255, 0.11); color: #fff !important; }
+.cb-foot-apps.active { background: var(--cb-side-a1); border-color: var(--cb-side-accent); color: #fff !important; }
+.cb-foot-logout:hover { background: rgba(239, 68, 68, 0.18); border-color: rgba(248, 113, 113, 0.5); }
+.cb-sidebar-foot .cb-collapse-btn { justify-content: center; background: transparent; padding: 6px; }
+
+@media (min-width: 992px) {
+    body.cb-sidebar-collapsed .cb-sidebar-head { padding: 10px 0; }
+    body.cb-sidebar-collapsed .cb-brand { flex: none; }
+    body.cb-sidebar-collapsed .cb-sidebar-foot { flex-direction: column; padding: 8px 6px; }
+    body.cb-sidebar-collapsed .cb-foot-btn { flex: none; flex-direction: column; gap: 3px; padding: 7px 2px; }
+}
+
+// ---- Form view -------------------------------------------------------
+// Fields are soft filled and borderless (see forms.scss)
+.o_form_view .oe_title h1 { letter-spacing: -0.02em; }
+// cells being edited inside a line table stay compact
+.o_form_view .o_form_sheet .o_list_table .o_field_widget .o_input { min-height: 28px; }
+// Odoo pads short tables with blank rows: hide their lines
+.o_form_view .o_field_x2many .o_list_table tbody tr:not(.o_data_row) > td { border-color: transparent !important; }
+.o_form_view .o_field_x2many .o_list_table tfoot { background: transparent; }
+
+// ---- List view -------------------------------------------------------
+.o_list_view .o_list_table thead th { letter-spacing: 0.04em; }
+.o_list_table tbody tr.o_data_row > td { padding-top: 11px; padding-bottom: 11px; font-variant-numeric: tabular-nums; }
+.o_list_table tbody tr.o_data_row:hover > td:first-child { box-shadow: inset 3px 0 0 var(--cb-primary); }
+.o_list_table tbody tr.o_data_row > td[name="name"] { font-weight: 600; }
+.o_list_table tfoot, .o_list_table tfoot tr, .o_list_table tfoot td { background: transparent !important; }
+.o_list_table .badge { border-radius: 999px; }
+
+// ---- Kanban view -----------------------------------------------------
+.o_kanban_view .o_kanban_record:not(.o_kanban_ghost) {
+    padding: 14px 16px !important; overflow: hidden;
+    transition: transform .16s var(--cb-ease), box-shadow .16s var(--cb-ease), border-color .16s var(--cb-ease);
+}
+.o_kanban_view .o_kanban_record:not(.o_kanban_ghost):hover {
+    transform: translateY(-2px); box-shadow: var(--cb-shadow), inset 0 3px 0 var(--cb-primary);
+    border-color: var(--cb-primary-soft-2) !important;
+}
+.o_kanban_view .o_kanban_renderer.o_kanban_ungrouped { --KanbanRecord-gap-h: 8px; --KanbanRecord-gap-v: 6px; padding: 10px; }
+.o_kanban_view .o_kanban_record .badge { border-radius: 999px; padding: 4px 10px; }
+
+@media (prefers-reduced-motion: reduce) {
+    .o_kanban_view .o_kanban_record:hover { transform: none !important; }
+}
+
+// Phones and tablets: keep Apps and Log out in the drawer
+@media (max-width: 991.98px) {
+    .cb-sidebar .cb-sidebar-foot { display: flex !important; margin-top: auto; flex-shrink: 0; }
+}
+
+// ---- Ticked items in Filters / Group By menus ------------------------
+.dropdown-menu .dropdown-item.selected,
+.dropdown-menu .dropdown-item.selected:hover,
+.dropdown-menu .dropdown-item.selected:focus,
+.dropdown-menu .dropdown-item.selected.focus,
+.dropdown-menu .dropdown-item.selected:active {
+    background: var(--cb-primary-soft) !important; color: var(--cb-primary) !important; font-weight: 600;
+}
+.dropdown-menu .dropdown-item.selected::before { color: var(--cb-primary) !important; }
+.dropdown-menu .dropdown-item.selected:hover { background: var(--cb-primary-soft-2) !important; }
+// room for the tick, so it does not sit on the edge of the highlight
+.o_filter_menu .dropdown-item, .o_group_by_menu .dropdown-item, .o_favorite_menu .dropdown-item,
+.dropdown-menu .dropdown-item.selected { padding-left: 24px; }

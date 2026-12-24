@@ -1,0 +1,93 @@
+// ======================================================================
+//  Dark mode:  html[data-cb-theme="dark"]  (set by the topbar switcher)
+//  Most of the theme is variable driven; this file redefines the
+//  variables and fixes Odoo / Bootstrap surfaces that hard-code white.
+// ======================================================================
+html[data-cb-theme="dark"] {
+    color-scheme: dark;
+    --cb-bg: #0d0f1c;
+    --cb-surface: #161929;
+    --cb-surface-2: #1b1f33;
+    --cb-border: #2a2f4b;
+    --cb-border-strong: #3a4163;
+    --cb-text: #e7e9f6;
+    --cb-text-2: #aeb4cf;
+    --cb-muted: #8189aa;
+    --cb-field-bg: #1f2338;
+    --cb-field-bg-hover: #252a44;
+    --cb-field-bg-focus: #2c3258;
+    --cb-field-bg-required: #262c54;
+    --cb-row-border: #232844;
+    --cb-row-hover: #1d2240;
+    --cb-row-edit: #1a1e36;
+    --cb-scroll: #3a4163;
+    --cb-scroll-hover: #4a5380;
+    --cb-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --cb-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.45), 0 1px 2px rgba(0, 0, 0, 0.3);
+    --cb-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+    --cb-shadow-lg: 0 18px 40px rgba(0, 0, 0, 0.6);
+    --cb-sidebar-bg: #090b17;
+    --cb-sidebar-bg-2: #0f1226;
+    --cb-danger: #f87171;
+    --cb-success: #4ade80;
+    --cb-warning: #fbbf24;
+
+    // ---- page surfaces --------------------------------------------
+    body, .o_web_client, .o_action_manager, .o_content, .o_view_controller, .o_form_view,
+    .o_form_sheet_bg, .o_kanban_view, .o_calendar_view, .o_pivot, .o_graph_renderer, .o_activity_view {
+        background-color: var(--cb-bg); color: var(--cb-text);
+    }
+    .o_list_renderer, .o_list_view > .o_content > .o_list_renderer { background-color: var(--cb-surface); }
+
+    // ---- Bootstrap / Odoo utilities that assume a light page -------
+    .bg-white, .bg-light, .bg-100, .bg-view, .bg-body { background-color: var(--cb-surface) !important; }
+    .bg-200, .bg-300 { background-color: var(--cb-surface-2) !important; }
+    .text-muted, .text-500, .text-600, .text-secondary { color: var(--cb-muted) !important; }
+    .text-dark, .text-black, .text-body, .text-800, .text-900 { color: var(--cb-text) !important; }
+    .border, .border-top, .border-bottom, .border-start, .border-end { border-color: var(--cb-border) !important; }
+    hr { border-color: var(--cb-border); opacity: 1; }
+    code, pre { color: #f0abfc; }
+    .table {
+        --bs-table-color: var(--cb-text); --bs-table-bg: transparent; --bs-table-border-color: var(--cb-border);
+        color: var(--cb-text);
+    }
+    .table > :not(caption) > * > * { background-color: transparent; color: inherit; border-bottom-color: var(--cb-border); }
+
+    // ---- overlays ---------------------------------------------------
+    .modal-content, .popover, .popover-body, .dropdown-menu, .o-dropdown--menu, .ui-autocomplete,
+    .o_datetime_picker, .bootstrap-datetimepicker-widget, .datepicker, .daterangepicker, .o_notification {
+        background-color: var(--cb-surface); color: var(--cb-text); border-color: var(--cb-border);
+    }
+    .modal-header, .modal-footer { border-color: var(--cb-border); }
+    .btn-close { filter: invert(1) grayscale(1) brightness(2); }
+    option { background: var(--cb-surface); color: var(--cb-text); }
+    .dropdown-menu .dropdown-item, .dropdown-menu .o_menu_item { color: var(--cb-text); }
+    .ui-autocomplete .ui-menu-item-wrapper { color: var(--cb-text); }
+    .tooltip-inner { background: #2c3258; color: #fff; }
+    .modal-backdrop.show { background: #000; opacity: 0.6; }
+
+    // ---- alerts -----------------------------------------------------
+    .alert-info { background: rgba(59, 130, 246, 0.14); color: #93c5fd; border-color: rgba(59, 130, 246, 0.3); }
+    .alert-warning { background: rgba(245, 158, 11, 0.14); color: #fcd34d; border-color: rgba(245, 158, 11, 0.3); }
+    .alert-danger { background: rgba(248, 113, 113, 0.14); color: #fca5a5; border-color: rgba(248, 113, 113, 0.3); }
+    .alert-success { background: rgba(74, 222, 128, 0.12); color: #86efac; border-color: rgba(74, 222, 128, 0.3); }
+    .o_field_invalid .o_input, .o_field_invalid input, .o_field_invalid textarea, .o_field_invalid select,
+    .o_input.o_field_invalid, .o_field_invalid.o_input { background-color: rgba(248, 113, 113, 0.16) !important; }
+
+    // ---- forms / inputs --------------------------------------------
+    .form-control, .form-select, .o_input, .o_searchview .o_searchview_input { color: var(--cb-text); }
+    .form-control:disabled, .form-select:disabled { background-color: var(--cb-surface-2); }
+    .o_field_html .odoo-editor-editable, .o_field_html .note-editable, .o_field_html .o_readonly {
+        background-color: var(--cb-field-bg); color: var(--cb-text);
+    }
+    .o_kanban_view.o_kanban_grouped .o_kanban_group { background: rgba(255, 255, 255, 0.04); }
+
+    // ---- chatter ----------------------------------------------------
+    .o-mail-Message-content, .o-mail-Message .o-mail-Message-body { background: var(--cb-surface-2); color: var(--cb-text); }
+    .o-mail-Message.o-selfAuthored .o-mail-Message-content { background: var(--cb-primary-soft); }
+    .o-mail-Composer-input { background: var(--cb-field-bg) !important; color: var(--cb-text); }
+    .o-mail-Chatter, .o-mail-Discuss, .o-mail-DiscussSidebar { color: var(--cb-text); }
+
+    // ---- charts keep a light card so axis labels stay readable ------
+    .o_graph_renderer .o_graph_canvas_container { background: #f1f3fb; color: #1e2235; }
+}

@@ -1,0 +1,102 @@
+// ---- Sheet -----------------------------------------------------------
+.o_form_view { background: var(--cb-bg); }
+.o_form_view .o_form_sheet_bg { background: var(--cb-bg); border: 0; }
+.o_form_view .o_form_sheet_bg > .o_form_statusbar {
+    background: var(--cb-surface); border-bottom: 1px solid var(--cb-border); box-shadow: none;
+}
+.o_form_view .o_form_sheet {
+    background: var(--cb-surface);
+    border: 1px solid var(--cb-border);
+    border-radius: var(--cb-radius-lg);
+    box-shadow: var(--cb-shadow-sm);
+}
+.o_form_view .o_form_sheet .o_group .o_horizontal_separator,
+.o_horizontal_separator {
+    color: var(--cb-primary) !important; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.07em;
+}
+.o_form_view .oe_title h1, .o_form_view .oe_title .o_field_widget { font-weight: 700; }
+.o_form_view .o_td_label .o_form_label, .o_form_label { color: var(--cb-text-2); font-weight: 600; }
+
+// ---- Inputs / fields (borderless, softly filled) --------------------
+:root { --cb-field-bg: #f3f4fa; --cb-field-bg-hover: #eceef8; --cb-field-bg-focus: #e8ebff; --cb-field-bg-required: #eaedff; }
+.o_input,
+.o_field_widget .o_input,
+.o_field_widget input.o_input,
+.o_field_widget textarea,
+.o_field_widget select,
+.o_input_dropdown input,
+.o_datepicker input,
+.form-control, .form-select {
+    background-color: var(--cb-field-bg);
+    color: var(--cb-text);
+    border: 0 !important;
+    border-radius: 9px !important;
+    padding: 5px 11px;
+    min-height: 34px;
+    box-shadow: none !important;
+    outline: 0;
+    transition: background-color .15s var(--cb-ease), box-shadow .15s var(--cb-ease);
+}
+.o_input::placeholder, .o_field_widget input::placeholder { color: var(--cb-muted); font-weight: 400; }
+.o_input:hover, .o_field_widget .o_input:hover, .form-control:hover, .form-select:hover { background-color: var(--cb-field-bg-hover); }
+.o_input:focus, .o_field_widget .o_input:focus, .o_field_widget textarea:focus, .o_field_widget select:focus,
+.o_input_dropdown input:focus, .o_datepicker input:focus, .form-control:focus, .form-select:focus {
+    background-color: var(--cb-field-bg-focus);
+    box-shadow: inset 0 -2px 0 var(--cb-primary) !important;   // delete this line for zero focus indicator
+    outline: 0;
+}
+// Never stack two fills (tags / many2one wrappers)
+.o_input .o_input, .o_input .o_input_dropdown input, .o_field_tags input, .o_field_tags .o_input_dropdown input,
+.o_field_many2many_tags .o_input_dropdown input, .o_field_many2one .o_input_dropdown { background-color: transparent !important; box-shadow: none !important; min-height: 0; }
+
+// Many2one / selection / date buttons sit inside the input
+.o_field_widget .o_input_dropdown { position: relative; }
+.o_field_widget .o_input_dropdown .o_dropdown_button,
+.o_datepicker .o_datepicker_button { color: var(--cb-muted); right: 10px; }
+.o_field_widget .o_external_button { border: 0 !important; color: var(--cb-primary); background: transparent; }
+.o_field_widget .o_external_button:hover { color: var(--cb-primary-hover); background: var(--cb-primary-soft); border-radius: 8px; }
+
+// Required, invalid, readonly states
+.o_required_modifier.o_input,
+.o_required_modifier .o_input,
+.o_required_modifier > input,
+.o_required_modifier > .o_input_dropdown > input { background-color: var(--cb-field-bg-required) !important; }
+.o_field_invalid .o_input, .o_field_invalid input, .o_field_invalid textarea, .o_field_invalid select,
+.o_input.o_field_invalid, .o_field_invalid.o_input {
+    background-color: #fee2e2 !important; box-shadow: inset 0 -2px 0 var(--cb-danger) !important;
+}
+.o_readonly_modifier .o_input, .o_input:disabled, .o_input[readonly] { background: transparent; color: var(--cb-text-2); }
+.o_form_readonly .o_field_widget:not(.o_field_boolean) .o_input { background: transparent !important; padding-left: 0; }
+.o_form_uri, .o_form_uri > span, .o_form_uri > a { color: var(--cb-primary) !important; }
+.o_field_widget.o_field_image .o_form_image_controls { background: rgba(15, 18, 38, 0.72) !important; border-radius: 0 0 var(--cb-radius) var(--cb-radius); }
+.o_field_widget.o_field_image .o_form_image_controls > button { color: #fff !important; }
+.o_field_image img, .o_field_image .img { border-radius: var(--cb-radius); }
+
+// Checkbox / radio / toggle
+.form-check-input, .o-checkbox input, .o_field_boolean input { accent-color: var(--cb-primary); }
+.form-check-input:checked { background-color: var(--cb-primary); border-color: var(--cb-primary); }
+.form-check-input:focus { box-shadow: 0 0 0 3px var(--cb-primary-ring); border-color: var(--cb-primary); }
+.o_boolean_toggle .form-check-input:checked, .form-switch .form-check-input:checked { background-color: var(--cb-primary); border-color: var(--cb-primary); }
+
+// Tags (many2many_tags) and badges
+.o_tag, .o_field_many2many_tags .badge {
+    border-radius: 999px !important; font-weight: 500; padding: 3px 10px;
+    background: var(--cb-primary-soft); color: var(--cb-primary-hover); border: 1px solid var(--cb-primary-soft-2);
+}
+.o_tag_badge_text { color: inherit; }
+.o_field_badge .badge.text-bg-primary, .badge.text-bg-primary { background: var(--cb-primary-soft) !important; color: var(--cb-primary-hover) !important; }
+
+// Notebook tabs
+.o_notebook .o_notebook_headers { margin-bottom: 16px; }
+.o_notebook .nav-tabs, .o_notebook .nav { background: transparent; border-bottom: 1px solid var(--cb-border); gap: 4px; }
+.o_notebook .nav-tabs .nav-link {
+    color: var(--cb-text-2) !important; border: 0 !important; border-bottom: 2px solid transparent !important;
+    background: transparent !important; font-weight: 500; padding: 10px 16px; border-radius: 8px 8px 0 0;
+    transition: color .15s var(--cb-ease), background .15s var(--cb-ease);
+}
+.o_notebook .nav-tabs .nav-link:hover { color: var(--cb-primary) !important; background: var(--cb-primary-soft) !important; }
+.o_notebook .nav-tabs .nav-link.active, .o_notebook .nav-tabs .nav-item.show .nav-link {
+    color: var(--cb-primary) !important; border-bottom-color: var(--cb-primary) !important; font-weight: 600;
+}
+.nav-pills .nav-link.active { background: var(--cb-primary); }

@@ -1,0 +1,78 @@
+// ======================================================================
+//  Extra views: calendar, pivot, graph, activity, gantt
+//  (variable driven, so they follow accent colour and dark mode)
+// ======================================================================
+
+// ---- Calendar (FullCalendar) ---------------------------------------
+.o_calendar_view { background: var(--cb-bg); }
+.o_calendar_view .o_calendar_container, .o_calendar_view .o_calendar_renderer {
+    background: var(--cb-surface);
+}
+.o_calendar_view .fc {
+    --fc-border-color: var(--cb-border);
+    --fc-page-bg-color: var(--cb-surface);
+    --fc-neutral-bg-color: var(--cb-surface-2);
+    --fc-neutral-text-color: var(--cb-muted);
+    --fc-today-bg-color: var(--cb-primary-soft);
+    --fc-now-indicator-color: var(--cb-danger);
+    --fc-event-border-color: transparent;
+    --fc-list-event-hover-bg-color: var(--cb-primary-soft);
+    --fc-highlight-color: var(--cb-primary-soft);
+    color: var(--cb-text);
+}
+.o_calendar_view .fc .fc-col-header-cell-cushion, .o_calendar_view .fc .fc-timegrid-axis-cushion,
+.o_calendar_view .fc .fc-timegrid-slot-label-cushion { color: var(--cb-text-2); font-weight: 600; text-decoration: none; }
+.o_calendar_view .fc .fc-col-header-cell-cushion { text-transform: uppercase; letter-spacing: 0.05em; }
+.o_calendar_view .fc .fc-daygrid-day-number { color: var(--cb-text-2); text-decoration: none; }
+.o_calendar_view .fc .fc-day-today .fc-daygrid-day-number {
+    background: var(--cb-primary); color: #fff; border-radius: 999px; min-width: 26px; text-align: center; margin: 4px;
+}
+.o_calendar_view .fc .fc-event, .o_calendar_view .fc .fc-daygrid-event {
+    border-radius: 8px; border: 0; box-shadow: var(--cb-shadow-xs); padding: 1px 4px;
+}
+.o_calendar_view .fc .fc-popover { background: var(--cb-surface); border: 1px solid var(--cb-border); border-radius: var(--cb-radius); box-shadow: var(--cb-shadow-lg); }
+.o_calendar_view .fc .fc-popover-header { background: var(--cb-surface-2); color: var(--cb-text); border-radius: var(--cb-radius) var(--cb-radius) 0 0; }
+.o_calendar_view .o_calendar_sidebar, .o_calendar_view .o_calendar_sidebar_container { background: var(--cb-surface); border-color: var(--cb-border); }
+.o_calendar_view .o_calendar_filter .o_cw_filter_input_bg, .o_calendar_view .o_calendar_filter .form-check-input { border-radius: 6px; }
+
+// ---- Pivot ----------------------------------------------------------
+.o_pivot { background: var(--cb-bg); }
+.o_pivot table { border-collapse: separate; border-spacing: 0; background: var(--cb-surface); border-radius: var(--cb-radius); overflow: hidden; box-shadow: var(--cb-shadow-sm); }
+.o_pivot table th, .o_pivot table td { border-color: var(--cb-border) !important; color: var(--cb-text); }
+.o_pivot .o_pivot_header_cell_opened, .o_pivot .o_pivot_header_cell_closed {
+    background: var(--cb-surface-2); color: var(--cb-text); font-weight: 600;
+}
+.o_pivot .o_pivot_header_cell_closed:hover, .o_pivot .o_pivot_header_cell_opened:hover { background: var(--cb-primary-soft); color: var(--cb-primary); }
+.o_pivot .o_pivot_measure_row { color: var(--cb-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+.o_pivot tr:hover > td { background: var(--cb-row-hover); }
+.o_pivot .o_pivot_cell_value { font-variant-numeric: tabular-nums; }
+.o_pivot td.o_value_negative, .o_pivot .text-danger { color: var(--cb-danger) !important; }
+
+// ---- Graph ----------------------------------------------------------
+.o_graph_renderer { padding: 16px; }
+.o_graph_renderer .o_graph_canvas_container {
+    background: var(--cb-surface); border: 1px solid var(--cb-border); border-radius: var(--cb-radius-lg);
+    padding: 16px; box-shadow: var(--cb-shadow-sm);
+}
+
+// ---- Activity view --------------------------------------------------
+.o_activity_view { background: var(--cb-bg); }
+.o_activity_view table { border-collapse: separate; border-spacing: 0; background: var(--cb-surface); border-radius: var(--cb-radius); box-shadow: var(--cb-shadow-sm); }
+.o_activity_view table th, .o_activity_view table td { border-color: var(--cb-border) !important; }
+.o_activity_view table thead th { background: var(--cb-surface-2); color: var(--cb-text-2); font-weight: 600; }
+.o_activity_view .o_activity_record { border-radius: var(--cb-radius-sm); }
+
+// ---- Gantt (enterprise) --------------------------------------------
+.o_gantt_view { background: var(--cb-bg); }
+.o_gantt_view .o_gantt_renderer, .o_gantt_view .o_gantt_header_container { background: var(--cb-surface); }
+.o_gantt_view .o_gantt_header_cell, .o_gantt_view .o_gantt_row_header, .o_gantt_view .o_gantt_cell {
+    border-color: var(--cb-border) !important; color: var(--cb-text-2);
+}
+.o_gantt_view .o_gantt_row_header { background: var(--cb-surface-2); color: var(--cb-text); font-weight: 600; }
+.o_gantt_view .o_gantt_cell.o_gantt_today, .o_gantt_view .o_gantt_header_cell.o_gantt_today { background: var(--cb-primary-soft); }
+.o_gantt_view .o_gantt_pill { border-radius: 8px; box-shadow: var(--cb-shadow-xs); border: 0; }
+.o_gantt_view .o_gantt_pill_wrapper:hover .o_gantt_pill { box-shadow: var(--cb-shadow); }
+
+// ---- Cohort / Map / misc dashboards ---------------------------------
+.o_cohort_view, .o_map_view { background: var(--cb-bg); }
+.o_cohort_view table { border-radius: var(--cb-radius); overflow: hidden; }

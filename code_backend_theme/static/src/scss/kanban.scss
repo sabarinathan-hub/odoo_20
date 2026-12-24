@@ -1,0 +1,28 @@
+.o_kanban_view { background: var(--cb-bg); }
+.o_kanban_view .o_kanban_group { background: transparent; }
+.o_kanban_view .o_kanban_header .o_column_title { color: var(--cb-text); font-weight: 700; letter-spacing: -0.005em; }
+.o_kanban_view .o_kanban_header .o_kanban_header_title { border-radius: 10px; }
+.o_kanban_view.o_kanban_grouped .o_kanban_group {
+    background: rgba(255, 255, 255, 0.55); border-radius: var(--cb-radius); padding: 0 8px 8px;
+}
+.o_kanban_view .o_kanban_record,
+.o_kanban_view .o_kanban_quick_create {
+    background: var(--cb-surface);
+    border: 1px solid var(--cb-border) !important;
+    border-radius: var(--cb-radius) !important;
+    box-shadow: var(--cb-shadow-xs);
+    transition: box-shadow .16s var(--cb-ease), border-color .16s var(--cb-ease);
+}
+.o_kanban_view .o_kanban_record:hover { box-shadow: var(--cb-shadow); border-color: var(--cb-primary-soft-2) !important; }
+.o_kanban_view .o_kanban_record .o_kanban_record_title, .o_kanban_view .o_kanban_record strong { color: var(--cb-text); }
+.o_kanban_view .o_kanban_record .text-muted { color: var(--cb-muted) !important; }
+.o_kanban_view .o_kanban_record .o_dropdown_kanban .dropdown-toggle { color: var(--cb-muted); border-radius: 8px; }
+.o_kanban_view .o_kanban_record .o_dropdown_kanban .dropdown-toggle:hover { background: var(--cb-primary-soft); color: var(--cb-primary); }
+.o_kanban_view .o_kanban_record.o_kanban_ghost { border: 0 !important; box-shadow: none; }
+// Odoo's coloured kanban cards keep their stripe, softened
+.o_kanban_view .oe_kanban_color_1, .o_kanban_view .oe_kanban_color_2 { border-left-width: 4px !important; }
+.o_kanban_view .o_kanban_record .o_kanban_image img, .o_kanban_view .o_kanban_record .oe_kanban_avatar { border-radius: 10px; }
+.o_kanban_view .o_kanban_group.o_kanban_group_show .o_kanban_header { margin-bottom: 8px; }
+.o_kanban_view .o_column_folded { background: var(--cb-surface) !important; border-radius: var(--cb-radius); border: 1px solid var(--cb-border); }
+.o_kanban_view .o_kanban_load_more button { color: var(--cb-primary); }
+.o_kanban_view .o_kanban_record .o_priority_star.fa-star { color: #f59e0b; }

@@ -1,0 +1,17 @@
+.bootstrap-datetimepicker-widget, .datepicker, .o_datetime_picker {
+    border: 1px solid var(--cb-border) !important; border-radius: var(--cb-radius) !important;
+    box-shadow: var(--cb-shadow-lg) !important; overflow: hidden;
+}
+.o_datetime_picker .o_datetime_button, .o_datetime_picker .o_date_item_cell { border-radius: 8px; }
+.o_datetime_picker .o_selected, .o_datetime_picker .o_select_start, .o_datetime_picker .o_select_end,
+.o_datetime_picker .o_date_item_cell.o_selected { background: var(--cb-primary) !important; color: #fff !important; }
+.o_datetime_picker .o_today { color: var(--cb-primary); font-weight: 700; }
+.o_datetime_picker .o_in_range { background: var(--cb-primary-soft); color: var(--cb-primary-hover); }
+.o_datetime_picker .o_date_item_cell:hover { background: var(--cb-primary-soft); }
+.o_datetime_picker_header .o_datetime_button { color: var(--cb-text); font-weight: 650; }
+.datepicker .table-sm > thead > tr > .prev, .datepicker .table-sm > thead > tr > .next, .datepicker .table-sm > thead > tr > .picker-switch {
+    background: var(--cb-primary) !important; color: #fff !important;
+}
+.datepicker .table-sm > tbody > tr > td.active { background: var(--cb-primary) !important; border-radius: 8px; }
+.daterangepicker .drp-calendar .calendar-table thead tr:first-child { color: #fff; background: var(--cb-primary); }
+.daterangepicker .drp-calendar .calendar-table tbody tr td:not(.off).active { background: var(--cb-primary); border-radius: 8px; }

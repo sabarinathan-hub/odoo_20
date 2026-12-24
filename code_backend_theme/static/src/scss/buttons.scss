@@ -1,0 +1,74 @@
+.btn {
+    font-weight: 500; letter-spacing: 0.005em;
+    transition: background 0.15s var(--cb-ease), border-color 0.15s var(--cb-ease), box-shadow 0.15s var(--cb-ease), color 0.15s var(--cb-ease);
+}
+.btn:not(.o_arrow_button):not(.btn-link):not(.o_dropdown_button):not(.o_external_button) { border-radius: 9px; }
+.btn:focus-visible, .btn:focus { box-shadow: 0 0 0 3px var(--cb-primary-ring) !important; outline: 0; }
+// NB: never put transform/filter on .btn: Odoo renders some dropdown menus
+// (statusbar stages) INSIDE the button with position:fixed, and a transform
+// would turn the button into their containing block and misplace them.
+.o_arrow_button:focus, .o_arrow_button:focus-visible { box-shadow: none !important; }
+
+.btn-primary {
+    background: var(--cb-primary); border-color: var(--cb-primary); color: #fff;
+    box-shadow: 0 1px 2px var(--cb-primary-glow), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+.btn-primary:hover, .btn-primary:focus, .btn-primary:active, .btn-primary.active, .show > .btn-primary.dropdown-toggle {
+    background: var(--cb-primary-hover) !important; border-color: var(--cb-primary-hover) !important; color: #fff;
+}
+.btn-primary:disabled, .btn-primary.disabled { background: var(--cb-primary); border-color: var(--cb-primary); opacity: 0.55; }
+
+.btn-secondary:not(.o_arrow_button) {
+    background: var(--cb-surface); border: 1px solid var(--cb-border-strong); color: var(--cb-text);
+    box-shadow: var(--cb-shadow-xs);
+}
+.btn-secondary:not(.o_arrow_button):hover, .btn-secondary:not(.o_arrow_button):focus, .btn-secondary:not(.o_arrow_button):active, .btn-secondary:not(.o_arrow_button).active, .show > .btn-secondary.dropdown-toggle:not(.o_arrow_button) {
+    background: var(--cb-surface-2) !important; border-color: var(--cb-primary) !important; color: var(--cb-primary) !important;
+}
+.btn-secondary i, .btn-secondary .fa { color: inherit; }
+
+.btn-light, .btn-outline-secondary { background: var(--cb-surface); border-color: var(--cb-border-strong); color: var(--cb-text-2); }
+.btn-light:hover, .btn-outline-secondary:hover { background: var(--cb-primary-soft); border-color: var(--cb-primary-soft-2); color: var(--cb-primary); }
+.btn-link { color: var(--cb-primary); font-weight: 500; }
+.btn-link:hover { color: var(--cb-primary-hover); }
+.btn-danger { background: var(--cb-danger); border-color: var(--cb-danger); }
+.btn-success { background: var(--cb-success); border-color: var(--cb-success); }
+.btn-info { background: #0891b2; border-color: #0891b2; color: #fff; }
+.btn-warning { background: #f59e0b; border-color: #f59e0b; color: #fff; }
+
+// Statusbar pipeline. Odoo 20 draws the chevrons with clip-path, so only the
+// colours are themed. The current stage is .o_arrow_button_current (disabled).
+.o_field_statusbar > .o_statusbar_status {
+    --o-statusbar-border-color: var(--cb-border) !important;
+
+    @media (min-width: 768px) { background: var(--cb-surface); }
+
+    .o_arrow_button:not(.d-none) {
+        --btn-color: var(--cb-text-2);
+        --btn-hover-color: var(--cb-primary);
+        --btn-hover-bg: var(--cb-primary-soft);
+        --btn-active-color: var(--cb-primary);
+        --btn-active-bg: var(--cb-primary-soft-2);
+        font-weight: 500;
+        box-shadow: none !important;
+    }
+    .o_arrow_button:disabled:not(.o_arrow_button_current) { color: var(--cb-muted); }
+    .o_arrow_button.o_arrow_button_current:not(.d-none) {
+        --btn-disabled-bg: var(--cb-primary);
+        --btn-disabled-border-color: var(--cb-primary);
+        --btn-disabled-color: #fff;
+        background-color: var(--cb-primary) !important;
+        color: #fff !important;
+        font-weight: 700;
+    }
+}
+
+// Stat buttons (smart buttons) on forms
+.o_form_view .oe_button_box .oe_stat_button {
+    border-radius: 10px; border: 1px solid var(--cb-border); background: var(--cb-surface);
+    box-shadow: var(--cb-shadow-xs); transition: border-color .15s var(--cb-ease), box-shadow .15s var(--cb-ease);
+}
+.o_form_view .oe_button_box .oe_stat_button:hover { border-color: var(--cb-primary); box-shadow: var(--cb-shadow); }
+.o_form_view .oe_button_box .oe_stat_button .o_button_icon { color: var(--cb-primary); }
+.o_form_view .oe_button_box .oe_stat_button .o_stat_value { color: var(--cb-text); font-weight: 700; }
+.o_form_view .oe_button_box .oe_stat_button .o_stat_text { color: var(--cb-muted); }

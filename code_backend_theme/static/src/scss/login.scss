@@ -1,0 +1,107 @@
+// ======================================================================
+//  Login / signup / reset password  (frontend bundle)
+//  Works with Odoo's standard card layout AND with custom login layouts
+//  (e.g. OTP modules): the form itself becomes the card, and the page
+//  background is applied through the page that contains the form.
+// ======================================================================
+@mixin cb-login-bg {
+    background:
+        radial-gradient(760px 460px at 8% 0%, rgba(99, 102, 241, 0.24), transparent 62%),
+        radial-gradient(700px 460px at 100% 100%, rgba(168, 85, 247, 0.22), transparent 62%),
+        linear-gradient(160deg, #f4f5ff 0%, #fbf8ff 100%) !important;
+    background-attachment: fixed !important;
+    min-height: 100vh;
+}
+// one rule per selector: an unsupported selector must not invalidate the others
+body.bg-100 { @include cb-login-bg; }
+body:has(.oe_login_form) { @include cb-login-bg; }
+body:has(.oe_signup_form) { @include cb-login-bg; }
+body:has(.oe_reset_password_form) { @include cb-login-bg; }
+html:has(.oe_login_form), html:has(.oe_signup_form), html:has(.oe_reset_password_form) { background: #f4f5ff; }
+
+// ---- The card -------------------------------------------------------
+.oe_login_form, .oe_signup_form, .oe_reset_password_form {
+    position: relative;
+    width: calc(100% - 32px); max-width: 420px;
+    margin: 7vh auto 32px; padding: 34px 34px 28px;
+    background: #fff; border: 1px solid #e9ebf5; border-radius: 22px;
+    box-shadow: 0 28px 64px rgba(60, 64, 140, 0.16), 0 2px 6px rgba(60, 64, 140, 0.06);
+}
+// company logo on top of the card (uses the company logo of the database)
+.oe_login_form::before, .oe_signup_form::before, .oe_reset_password_form::before {
+    content: ""; display: block; height: 64px; margin: 0 0 22px;
+    background: url("/web/binary/company_logo") center / contain no-repeat;
+}
+// accent bar
+.oe_login_form::after, .oe_signup_form::after, .oe_reset_password_form::after {
+    content: ""; position: absolute; left: 34px; right: 34px; top: -1px; height: 4px; border-radius: 0 0 6px 6px;
+    background: linear-gradient(90deg, #4f46e5, #7c3aed, #a855f7);
+}
+
+// Standard Odoo layout: the wrapper card already exists -> don't double it
+.o_database_list {
+    width: calc(100% - 32px); max-width: 420px !important; margin-top: 4vh;
+    border: 1px solid #e9ebf5 !important; border-radius: 22px !important; background: #fff !important;
+    box-shadow: 0 28px 64px rgba(60, 64, 140, 0.16), 0 2px 6px rgba(60, 64, 140, 0.06) !important;
+}
+.o_database_list .card-body { padding: 34px 34px 26px !important; background: transparent !important; box-shadow: none !important; }
+.o_database_list .border-bottom, .o_database_list .border-top { border-color: #eceef6 !important; }
+.o_database_list img { border-radius: 10px; }
+.o_database_list .oe_login_form, .o_database_list .oe_signup_form, .o_database_list .oe_reset_password_form {
+    width: auto; max-width: none; margin: 0; padding: 0; background: transparent; border: 0; border-radius: 0; box-shadow: none;
+}
+.o_database_list .oe_login_form::before, .o_database_list .oe_signup_form::before, .o_database_list .oe_reset_password_form::before,
+.o_database_list .oe_login_form::after, .o_database_list .oe_signup_form::after, .o_database_list .oe_reset_password_form::after { display: none; }
+
+// ---- Fields ---------------------------------------------------------
+.oe_login_form label, .oe_signup_form label, .oe_reset_password_form label, .oe_login_form .col-form-label {
+    color: #4a5169; font-weight: 600 !important; margin-bottom: 6px;
+}
+.oe_login_form input:not([type=hidden]):not([type=checkbox]):not([type=radio]),
+.oe_signup_form input:not([type=hidden]):not([type=checkbox]):not([type=radio]),
+.oe_reset_password_form input:not([type=hidden]):not([type=checkbox]):not([type=radio]) {
+    display: block; width: 100%; height: 46px !important; padding: 0 14px;
+    color: #1e2235; background: #f3f4fa;
+    border: 1px solid transparent !important; border-radius: 12px !important; box-shadow: none !important;
+    transition: background .15s ease, border-color .15s ease, box-shadow .15s ease;
+}
+.oe_login_form input:focus, .oe_signup_form input:focus, .oe_reset_password_form input:focus {
+    background: #fff; border-color: #4f46e5 !important; box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.16) !important; outline: 0;
+}
+.oe_login_form input::placeholder, .oe_signup_form input::placeholder { color: #9aa1b8; }
+.oe_login_form .input-group input { border-radius: 12px 0 0 12px !important; }
+
+// ---- Buttons & links ------------------------------------------------
+.oe_login_form .btn, .oe_signup_form .btn, .oe_reset_password_form .btn { border-radius: 12px; font-weight: 600; }
+.oe_login_form .btn-primary, .oe_signup_form .btn-primary, .oe_reset_password_form .btn-primary {
+    height: 48px; border: 0; color: #fff;
+    background: linear-gradient(135deg, #4f46e5, #7c3aed) !important;
+    box-shadow: 0 12px 24px rgba(79, 70, 229, 0.34);
+    transition: filter .15s ease, box-shadow .15s ease;
+}
+.oe_login_form .btn-primary:hover, .oe_signup_form .btn-primary:hover, .oe_reset_password_form .btn-primary:hover {
+    filter: brightness(1.07); box-shadow: 0 16px 28px rgba(79, 70, 229, 0.42);
+}
+.oe_login_form .btn-secondary, .oe_login_form a.btn.btn-secondary {
+    background: #fff !important; color: #1e2235 !important; border: 1px solid #dfe2ee !important; min-height: 44px;
+    display: flex; align-items: center; justify-content: center;
+}
+.oe_login_form .btn-link, .oe_login_form a { color: #4f46e5; font-weight: 500; text-decoration: none; }
+.oe_login_form .btn-link:hover, .oe_login_form a:hover { color: #4338ca; text-decoration: underline; }
+.oe_login_form .justify-content-between { justify-content: center !important; }
+.oe_login_form .oe_login_buttons { margin-top: 6px; }
+
+.oe_login_form a:not(.btn-primary), .o_database_list a:not(.btn) { color: #4f46e5 !important; }
+.oe_login_form .input-group .btn { border: 0; background: #f3f4fa; border-radius: 0 12px 12px 0; }
+
+// ---- Alerts ---------------------------------------------------------
+.oe_login_form .alert, .oe_signup_form .alert, .oe_reset_password_form .alert { border-radius: 12px; border: 1px solid transparent; }
+.oe_login_form .alert-danger, .oe_signup_form .alert-danger { background: #fef2f2; color: #991b1b; border-color: #fecaca; }
+.oe_login_form .alert-success, .oe_signup_form .alert-success { background: #f0fdf4; color: #166534; border-color: #bbf7d0; }
+.oe_login_form .alert-info { background: #eff6ff; color: #1e40af; border-color: #dbeafe; }
+
+@media (max-width: 575.98px) {
+    .oe_login_form, .oe_signup_form, .oe_reset_password_form { margin-top: 4vh; padding: 28px 22px 22px; border-radius: 20px; }
+    .oe_login_form::after, .oe_signup_form::after, .oe_reset_password_form::after { left: 22px; right: 22px; }
+    .o_database_list .card-body { padding: 26px 22px 20px !important; }
+}

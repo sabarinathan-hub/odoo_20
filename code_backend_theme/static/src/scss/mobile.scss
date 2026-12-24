@@ -1,0 +1,164 @@
+// ======================================================================
+//  Mobile / small screens
+// ======================================================================
+@media (max-width: 991.98px) {
+    .cb-sidebar { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); border-radius: 0 20px 20px 0; }
+    .cb-app-link { padding: 10px 12px; min-height: 48px; }
+    .cb-app-icon { width: 34px; height: 34px; }
+    .cb-sidebar-menu { padding-bottom: 24px; }
+    .cb-sidebar-search input { height: 42px; }
+}
+
+@media (max-width: 767.98px) {
+    :root { --cb-topbar-h: 52px; }
+
+    // ---- Topbar ----------------------------------------------------
+    .o_main_navbar { padding: 0 8px; gap: 2px; }
+    .o_main_navbar .o_menu_brand {
+        display: flex !important; align-items: center; padding: 0 6px;
+        max-width: 42vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .o_main_navbar .o_menu_systray { margin-left: auto; gap: 0; }
+    .o_main_navbar .o_menu_systray .dropdown-toggle, .o_main_navbar .o_menu_systray .o_nav_entry { padding: 6px 8px; }
+    .o_main_navbar .o_switch_company_menu .oe_topbar_name,
+    .o_main_navbar .o_switch_company_menu .dropdown-toggle span {
+        max-width: 72px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: inline-block; vertical-align: middle;
+    }
+
+    // ---- Control panel ----------------------------------------------
+    .o_control_panel { padding: 8px 12px 10px !important; gap: 8px !important; }
+    .o_control_panel .o_control_panel_main { gap: 8px !important; }
+    .o_main_navbar .o_back_button, .o_control_panel .o_back_button {
+        width: 36px; height: 36px; padding: 0 !important; display: inline-flex; align-items: center; justify-content: center;
+        border-radius: 10px; background: var(--cb-primary-soft); color: var(--cb-primary) !important;
+    }
+    .o_control_panel .o_control_panel_main_buttons .btn { min-height: 38px; }
+    .o_control_panel .o_searchview { width: 100%; min-height: 40px; }
+
+    // ---- Form -------------------------------------------------------
+    .o_form_view .o_form_sheet_bg { padding: 0; }
+    .o_form_view .o_form_sheet_bg > .o_form_statusbar { padding: 8px 12px; }
+    .o_form_view .o_form_sheet { margin: 8px !important; padding: 14px 14px 20px !important; border-radius: 16px; width: auto; max-width: none; }
+    .o_form_view .oe_button_box {
+        display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
+        width: 100% !important; margin: 0 0 14px !important; position: static;
+    }
+    .o_form_view .oe_button_box .oe_stat_button { width: 100% !important; min-height: 48px; margin: 0 !important; }
+    .o_form_view .o_inner_group > .o_wrap_field, .o_form_view .o_inner_group .o_wrap_field { margin-bottom: 4px; }
+    .o_form_view .o_td_label .o_form_label { margin-bottom: 4px; }
+    .o_notebook .o_notebook_headers { overflow-x: auto; scrollbar-width: none; }
+    .o_notebook .o_notebook_headers::-webkit-scrollbar { display: none; }
+    .o_notebook .nav-tabs { flex-wrap: nowrap; white-space: nowrap; }
+    .o_notebook .nav-tabs .nav-link { padding: 10px 14px; }
+    .o_form_view .o_form_buttons_edit, .o_form_view .o_form_buttons_view { gap: 6px; }
+
+    // Touch-friendly inputs (16px also stops iOS from zooming in)
+    .o_input, .o_field_widget .o_input, .o_field_widget input.o_input, .o_field_widget textarea,
+    .o_field_widget select, .o_input_dropdown input, .o_datepicker input, .form-control, .form-select {
+        min-height: 44px; padding: 8px 12px;
+    }
+    .o_field_tags .o_input_dropdown input { min-height: 0; }
+    .btn { min-height: 38px; }
+
+    // ---- List -------------------------------------------------------
+    .o_list_view > .o_content > .o_list_renderer { margin: 0; border-radius: 0; border-left: 0; border-right: 0; box-shadow: none; }
+    .o_list_table .o_data_cell, .o_list_table thead th { padding-top: 11px; padding-bottom: 11px; }
+    .o_list_table thead th { position: sticky; top: 0; z-index: 2; }
+
+    // ---- Kanban -----------------------------------------------------
+    .o_kanban_view.o_kanban_ungrouped .o_kanban_record, .o_kanban_mobile .o_kanban_record {
+        margin: 6px 10px !important; flex-basis: auto; border-radius: 14px !important;
+    }
+    .o_kanban_view .o_kanban_record:hover { transform: none; }
+    .o_kanban_view.o_kanban_grouped .o_kanban_group { background: transparent; padding: 0 4px 8px; }
+
+    // ---- Dialogs / dropdowns / chatter -------------------------------
+    .modal-content { border-radius: 18px; }
+    .modal-header, .modal-footer { padding: 12px 16px; }
+    .modal-body { padding: 16px; }
+    .modal-footer .btn { flex: 1 1 auto; min-height: 44px; }
+    .dropdown-menu .dropdown-item { padding-top: 11px; padding-bottom: 11px; }
+    .o-mail-Chatter-topbar .btn { min-height: 38px; }
+
+    // ---- Settings ---------------------------------------------------
+    .o_base_settings .settings_tab { border-right: 0; border-bottom: 1px solid var(--cb-border); }
+
+    // Respect the iPhone home indicator
+    .o_action_manager { padding-bottom: env(safe-area-inset-bottom, 0px); }
+}
+
+// ======================================================================
+//  PHONE UI v2: app launcher grid, section chips, bottom sheet
+// ======================================================================
+@media (max-width: 767.98px) {
+    a, button, .btn, .o_kanban_record, .o_data_row { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+    .o_action_manager { overscroll-behavior: contain; }
+    body.cb-sidebar-mobile-open { overflow: hidden; }
+
+    // ---- Section chips (under the topbar) ---------------------------
+    .cb-chips {
+        display: flex; gap: 8px; padding: 8px 12px; overflow-x: auto; white-space: nowrap;
+        background: var(--cb-surface); border-bottom: 1px solid var(--cb-border);
+        scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    }
+    .cb-chips::-webkit-scrollbar { display: none; }
+    .cb-chip {
+        display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0;
+        padding: 7px 14px; border-radius: 999px; font-weight: 500;
+        background: var(--cb-field-bg, #f3f4fa); color: var(--cb-text-2) !important; text-decoration: none !important;
+        transition: background .15s var(--cb-ease), color .15s var(--cb-ease);
+    }
+    .cb-chip:active { background: var(--cb-primary-soft-2); color: var(--cb-primary) !important; }
+
+    // ---- App launcher: full-screen grid -----------------------------
+    .cb-sidebar {
+        width: 100% !important; border-radius: 0; box-shadow: none;
+        transform: translateY(14px); opacity: 0; visibility: hidden;
+        transition: opacity .2s var(--cb-ease), transform .22s var(--cb-ease), visibility 0s linear .22s;
+        z-index: 1060;
+    }
+    body.cb-sidebar-mobile-open .cb-sidebar {
+        transform: none; opacity: 1; visibility: visible;
+        transition: opacity .2s var(--cb-ease), transform .22s var(--cb-ease), visibility 0s;
+    }
+    .cb-sidebar-backdrop, body.cb-sidebar-mobile-open .cb-sidebar-backdrop { display: none !important; }
+    .cb-sidebar-head { padding: 0 16px; }
+    .cb-sidebar-close { width: 38px; height: 38px; border-radius: 12px; }
+    .cb-sidebar-search { margin: 12px 16px 2px; }
+    .cb-sidebar-title { margin: 14px 20px 4px; }
+    .cb-sidebar-foot { display: none; }
+    .cb-sidebar-menu {
+        display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 6px;
+        padding: 8px 12px calc(28px + env(safe-area-inset-bottom, 0px)); align-content: start;
+    }
+    .cb-sidebar-menu li { margin: 0; }
+    .cb-app-link {
+        flex-direction: column; justify-content: flex-start; align-items: center; gap: 8px; text-align: center;
+        padding: 12px 4px 10px; min-height: 0; border-radius: 18px;
+    }
+    .cb-app-link.active { background: var(--cb-side-a1); box-shadow: inset 0 0 0 1px var(--cb-side-accent); }
+    .cb-app-link.active::before { display: none; }
+    .cb-app-icon { width: 58px; height: 58px; border-radius: 17px; }
+    .cb-app-name {
+        display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; white-space: normal;
+ line-height: 1.25; font-weight: 500; max-width: 100%; overflow: hidden; word-break: break-word;
+    }
+    .cb-sub-menu { display: none; }
+
+    // ---- Bottom sheet (section dropdowns) ---------------------------
+    .cb-sheet-backdrop { position: fixed; top: 0; right: 0; bottom: 0; left: 0; background: rgba(10, 12, 30, 0.5); z-index: 1065; animation: cb-fade .2s ease; }
+    .cb-sheet {
+        position: fixed; left: 0; right: 0; bottom: 0; max-height: 78vh; z-index: 1070;
+        display: flex; flex-direction: column; background: var(--cb-surface);
+        border-radius: 22px 22px 0 0; box-shadow: 0 -12px 40px rgba(10, 12, 30, 0.25);
+        padding-bottom: env(safe-area-inset-bottom, 0px); animation: cb-sheet-up .24s var(--cb-ease);
+    }
+    .cb-sheet-handle { width: 40px; height: 4px; border-radius: 4px; background: var(--cb-border-strong); margin: 10px auto 4px; flex-shrink: 0; }
+    .cb-sheet-title { padding: 6px 22px 10px; font-weight: 700; color: var(--cb-text); flex-shrink: 0; }
+    .cb-sheet-list { list-style: none; margin: 0; padding: 0 10px 16px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+    .cb-sheet-group { padding: 14px 12px 6px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cb-muted); }
+    .cb-sheet-link { display: block; padding: 14px 14px; border-radius: 12px; font-weight: 500; color: var(--cb-text) !important; text-decoration: none !important; }
+    .cb-sheet-link:active { background: var(--cb-primary-soft); color: var(--cb-primary) !important; }
+    @keyframes cb-sheet-up { from { transform: translateY(100%); } to { transform: none; } }
+    @keyframes cb-fade { from { opacity: 0; } to { opacity: 1; } }
+}

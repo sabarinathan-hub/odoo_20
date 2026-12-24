@@ -1,0 +1,64 @@
+// Dropdowns
+.dropdown-menu {
+    border: 1px solid var(--cb-border); border-radius: var(--cb-radius);
+    box-shadow: var(--cb-shadow-lg); padding: 6px; background: var(--cb-surface);
+    animation: cb-pop .14s var(--cb-ease);
+    z-index: 1035; // above the fixed sidebar (1030)
+    max-width: calc(100vw - 16px);
+}
+.dropdown-menu .dropdown-item, .dropdown-menu .o_menu_item {
+    border-radius: 8px; padding: 7px 12px; color: var(--cb-text);
+    transition: background .12s var(--cb-ease), color .12s var(--cb-ease);
+}
+.dropdown-menu .dropdown-item:hover, .dropdown-menu .dropdown-item:focus, .dropdown-menu .dropdown-item.focus {
+    background: var(--cb-primary-soft); color: var(--cb-primary);
+}
+.dropdown-menu .dropdown-item.active, .dropdown-menu .dropdown-item:active, .dropdown-menu .dropdown-item.selected {
+    background: var(--cb-primary); color: #fff;
+}
+.dropdown-menu .dropdown-divider { border-color: var(--cb-border); margin: 6px 4px; }
+.dropdown-menu .dropdown-header { color: var(--cb-muted); font-weight: 700; text-transform: uppercase; letter-spacing: .07em; }
+.ui-autocomplete {
+    border: 1px solid var(--cb-border) !important; border-radius: var(--cb-radius) !important;
+    box-shadow: var(--cb-shadow-lg) !important; padding: 6px !important; overflow: hidden;
+}
+.ui-autocomplete .ui-menu-item > a, .ui-autocomplete .ui-menu-item { border-radius: 8px; }
+.ui-autocomplete .ui-state-active, .ui-autocomplete .ui-menu-item-wrapper.ui-state-active {
+    background: var(--cb-primary-soft) !important; color: var(--cb-primary) !important; border: 0 !important;
+}
+// opacity only: a transform here would create a containing block for nested fixed menus
+@keyframes cb-pop { from { opacity: 0; } to { opacity: 1; } }
+// menus rendered inside buttons (statusbar stages) must not inherit button text styles
+.btn .dropdown-menu, .dropdown-toggle .dropdown-menu, .o_arrow_button .o-dropdown--menu {
+    cursor: default; font-weight: 500; letter-spacing: normal; text-align: left; text-transform: none;
+    white-space: nowrap; color: var(--cb-text); max-height: calc(100vh - 24px); overflow-y: auto;
+}
+.o_arrow_button .dropdown-menu .dropdown-item { color: var(--cb-text); background: transparent; }
+.o_arrow_button .dropdown-menu .dropdown-item:hover { background: var(--cb-primary-soft); color: var(--cb-primary); }
+
+// Dialogs
+.modal-content { border: 0; border-radius: var(--cb-radius-lg); box-shadow: var(--cb-shadow-lg); overflow: hidden; }
+.modal-backdrop.show { opacity: 0.45; background: #0f1226; }
+.modal-header { border-bottom: 1px solid var(--cb-border); padding: 16px 22px; background: var(--cb-surface); }
+.modal-header .modal-title { font-weight: 700; letter-spacing: -0.01em; }
+.modal-body { padding: 20px 22px; }
+.modal-footer { border-top: 1px solid var(--cb-border); background: var(--cb-surface-2); padding: 12px 22px; gap: 8px; }
+.modal-header .btn-close, .modal-header .btn-close:focus { border-radius: 8px; opacity: .55; box-shadow: none !important; }
+.modal-header .btn-close:hover { opacity: 1; background-color: var(--cb-primary-soft); }
+.popover { border: 1px solid var(--cb-border); border-radius: var(--cb-radius); box-shadow: var(--cb-shadow-lg); }
+.popover-header { background: var(--cb-surface-2); border-bottom: 1px solid var(--cb-border); border-radius: var(--cb-radius) var(--cb-radius) 0 0; font-weight: 650; }
+
+// ---- Native <select> inside menus (e.g. "Add Custom Group") ----------
+// The select carries .dropdown-item, so it must NOT get the solid "active item"
+// colours (white text) -- its option list would inherit white-on-white.
+select.o_add_custom_group_menu, .dropdown-menu select.dropdown-item {
+    background-color: transparent !important; color: var(--cb-text) !important;
+    min-height: 0; padding: 7px 28px 7px 12px; width: 100%; cursor: pointer;
+}
+select.o_add_custom_group_menu:hover, select.o_add_custom_group_menu:focus, select.o_add_custom_group_menu:active,
+.dropdown-menu select.dropdown-item:hover, .dropdown-menu select.dropdown-item:focus, .dropdown-menu select.dropdown-item:active {
+    background-color: var(--cb-primary-soft) !important; color: var(--cb-primary) !important; box-shadow: none !important;
+}
+// every native option list: readable text on a solid background (light and dark)
+select option, select optgroup { background-color: var(--cb-surface); color: var(--cb-text); }
+select option:checked { background-color: var(--cb-primary-soft-2); color: var(--cb-text); }

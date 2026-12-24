@@ -1,0 +1,43 @@
+// ======================================================================
+//  Accent colour themes (selected from the palette button in the topbar)
+//  html[data-cb-accent="<name>"]  (+ dark variants)
+// ======================================================================
+$cb-accents: (
+    indigo: (primary: #4f46e5, hover: #4338ca, soft: #eef2ff, soft2: #e0e7ff, ring: rgba(79, 70, 229, 0.22), glow: rgba(79, 70, 229, 0.35), side: #818cf8, a1: rgba(99, 102, 241, 0.30), a2: rgba(99, 102, 241, 0.10), dprimary: #6366f1, dhover: #818cf8, dsoft: rgba(99, 102, 241, 0.16), dsoft2: rgba(99, 102, 241, 0.28), dring: rgba(99, 102, 241, 0.35)),
+    blue:   (primary: #2563eb, hover: #1d4ed8, soft: #eff6ff, soft2: #dbeafe, ring: rgba(37, 99, 235, 0.22), glow: rgba(37, 99, 235, 0.35), side: #60a5fa, a1: rgba(59, 130, 246, 0.30), a2: rgba(59, 130, 246, 0.10), dprimary: #3b82f6, dhover: #60a5fa, dsoft: rgba(59, 130, 246, 0.16), dsoft2: rgba(59, 130, 246, 0.28), dring: rgba(59, 130, 246, 0.35)),
+    teal:   (primary: #0d9488, hover: #0f766e, soft: #f0fdfa, soft2: #ccfbf1, ring: rgba(13, 148, 136, 0.22), glow: rgba(13, 148, 136, 0.35), side: #2dd4bf, a1: rgba(20, 184, 166, 0.30), a2: rgba(20, 184, 166, 0.10), dprimary: #0d9488, dhover: #14b8a6, dsoft: rgba(20, 184, 166, 0.16), dsoft2: rgba(20, 184, 166, 0.28), dring: rgba(20, 184, 166, 0.35)),
+    green:  (primary: #16a34a, hover: #15803d, soft: #f0fdf4, soft2: #dcfce7, ring: rgba(22, 163, 74, 0.22), glow: rgba(22, 163, 74, 0.35), side: #4ade80, a1: rgba(34, 197, 94, 0.30), a2: rgba(34, 197, 94, 0.10), dprimary: #16a34a, dhover: #22c55e, dsoft: rgba(34, 197, 94, 0.16), dsoft2: rgba(34, 197, 94, 0.28), dring: rgba(34, 197, 94, 0.35)),
+    rose:   (primary: #e11d48, hover: #be123c, soft: #fff1f2, soft2: #ffe4e6, ring: rgba(225, 29, 72, 0.22), glow: rgba(225, 29, 72, 0.35), side: #fb7185, a1: rgba(244, 63, 94, 0.30), a2: rgba(244, 63, 94, 0.10), dprimary: #f43f5e, dhover: #fb7185, dsoft: rgba(244, 63, 94, 0.16), dsoft2: rgba(244, 63, 94, 0.28), dring: rgba(244, 63, 94, 0.35)),
+    orange: (primary: #ea580c, hover: #c2410c, soft: #fff7ed, soft2: #ffedd5, ring: rgba(234, 88, 12, 0.22), glow: rgba(234, 88, 12, 0.35), side: #fb923c, a1: rgba(249, 115, 22, 0.30), a2: rgba(249, 115, 22, 0.10), dprimary: #ea580c, dhover: #f97316, dsoft: rgba(249, 115, 22, 0.16), dsoft2: rgba(249, 115, 22, 0.28), dring: rgba(249, 115, 22, 0.35)),
+    purple: (primary: #9333ea, hover: #7e22ce, soft: #faf5ff, soft2: #f3e8ff, ring: rgba(147, 51, 234, 0.22), glow: rgba(147, 51, 234, 0.35), side: #c084fc, a1: rgba(168, 85, 247, 0.30), a2: rgba(168, 85, 247, 0.10), dprimary: #a855f7, dhover: #c084fc, dsoft: rgba(168, 85, 247, 0.16), dsoft2: rgba(168, 85, 247, 0.28), dring: rgba(168, 85, 247, 0.35)),
+);
+
+@each $name, $c in $cb-accents {
+    html[data-cb-accent="#{$name}"] {
+        --cb-primary: #{map-get($c, primary)};
+        --cb-primary-hover: #{map-get($c, hover)};
+        --cb-primary-soft: #{map-get($c, soft)};
+        --cb-primary-soft-2: #{map-get($c, soft2)};
+        --cb-primary-ring: #{map-get($c, ring)};
+        --cb-primary-glow: #{map-get($c, glow)};
+        --cb-side-accent: #{map-get($c, side)};
+        --cb-side-a1: #{map-get($c, a1)};
+        --cb-side-a2: #{map-get($c, a2)};
+    }
+    // dark variants need lighter tones to stay readable on dark surfaces
+    html[data-cb-theme="dark"][data-cb-accent="#{$name}"] {
+        --cb-primary: #{map-get($c, dprimary)};
+        --cb-primary-hover: #{map-get($c, dhover)};
+        --cb-primary-soft: #{map-get($c, dsoft)};
+        --cb-primary-soft-2: #{map-get($c, dsoft2)};
+        --cb-primary-ring: #{map-get($c, dring)};
+    }
+}
+// dark + default accent (no data-cb-accent yet)
+html[data-cb-theme="dark"] {
+    --cb-primary: #6366f1;
+    --cb-primary-hover: #818cf8;
+    --cb-primary-soft: rgba(99, 102, 241, 0.16);
+    --cb-primary-soft-2: rgba(99, 102, 241, 0.28);
+    --cb-primary-ring: rgba(99, 102, 241, 0.35);
+}

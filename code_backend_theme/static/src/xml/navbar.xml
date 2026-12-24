@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates id="template" xml:space="preserve">
+    <!-- Topbar + modern sidebar -->
+    <t t-inherit="web.NavBar" t-inherit-mode="extension">
+        <xpath expr="//nav[hasclass('o_main_navbar')]" position="after">
+            <div class="cb-chips d-md-none" t-if="this.codeChips.length">
+                <t t-foreach="this.codeChips" t-as="chip" t-key="chip.id">
+                    <a class="cb-chip" t-att-href="this.getMenuItemHref(chip.menu)" t-on-click="(ev) => this.onCodeChipClick(chip, ev)">
+                        <t t-out="chip.name"/>
+                        <svg t-if="chip.group" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                    </a>
+                </t>
+            </div>
+            <div class="cb-sidebar-backdrop" t-on-click="this.closeCodeSidebar"/>
+            <aside class="sidebar_panel cb-sidebar" id="sidebar_panel" t-on-touchstart="this.onCodeTouchStart" t-on-touchend="this.onCodeTouchEnd">
+                <div class="cb-sidebar-head">
+                    <a class="cb-brand" href="/odoo" t-att-title="this.cbCompany.name">
+                        <span class="cb-brand-logo">
+                            <img t-att-src="this.cbCompany.logo" alt=""/>
+                        </span>
+                        <span class="cb-brand-name"><t t-out="this.cbCompany.name"/></span>
+                    </a>
+                    <button type="button" class="cb-sidebar-close" t-on-click="this.closeCodeSidebar" aria-label="Close menu">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                    </button>
+                </div>
+                <div class="cb-sidebar-search">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+                    <input type="text" placeholder="Search apps…" t-model.proxy="this.cbSidebar.search" autocomplete="off"/>
+                </div>
+                <h6 class="sidebar_head cb-sidebar-title">Apps</h6>
+                <ul class="sidebar_menu cb-sidebar-menu">
+                    <t t-foreach="this.codeApps" t-as="app" t-key="app.id">
+                        <li t-att-title="app.name">
+                            <a role="menuitem"
+                               class="cb-app-link nav-link"
+                               t-att-class="{ 'active': this.currentApp and this.currentApp.id === app.id }"
+                               t-att-href="this.getMenuItemHref(app)"
+                               t-on-click="(ev) => this.onCodeAppClick(app, ev)">
+                                <span class="cb-ripple-layer"/>
+                                <t t-set="codeIcon" t-value="this.getCodeAppIcon(app)"/>
+                                <img t-if="codeIcon" class="sidebar_img cb-app-icon" t-att-src="codeIcon" alt=""/>
+                                <span t-else="" class="cb-app-icon cb-app-letter" t-att-style="this.getCodeAppTileStyle(app)"><t t-out="this.getCodeAppInitials(app)"/></span>
+                                <span class="sidebar_app_name cb-app-name"><t t-out="app.name"/></span>
+                            </a>
+                            <ul class="cb-sub-menu d-lg-none" t-if="this.currentApp and this.currentApp.id === app.id and this.codeSections.length">
+                                <t t-foreach="this.codeSections" t-as="item" t-key="item.id">
+                                    <li t-if="item.group" class="cb-sub-group" t-attf-style="padding-left: #{12 + item.depth * 14}px">
+                                        <t t-out="item.name"/>
+                                    </li>
+                                    <li t-else="">
+                                        <a class="cb-sub-link"
+                                           t-attf-style="padding-left: #{12 + item.depth * 14}px"
+                                           t-att-href="this.getMenuItemHref(item.menu)"
+                                           t-on-click="(ev) => this.onCodeAppClick(item.menu, ev)">
+                                            <t t-out="item.name"/>
+                                        </a>
+                                    </li>
+                                </t>
+                            </ul>
+                        </li>
+                    </t>
+                </ul>
+                <div class="cb-sidebar-foot">
+                    <a t-if="this.cbAppsMenu" class="cb-foot-btn cb-foot-apps" title="Apps"
+                       t-att-class="{ 'active': this.currentApp and this.currentApp.id === this.cbAppsMenu.id }"
+                       t-att-href="this.getMenuItemHref(this.cbAppsMenu)"
+                       t-on-click="(ev) => this.onCodeAppClick(this.cbAppsMenu, ev)">
+                        <span class="cb-ripple-layer"/>
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="14" rx="1.5"/><rect width="7" height="7" x="3" y="14" rx="1.5"/></svg>
+                        <span class="cb-foot-label">Apps</span>
+                    </a>
+                    <button type="button" class="cb-foot-btn cb-foot-logout" title="Log out" t-on-click="this.onCodeLogout">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+                        <span class="cb-foot-label">Log out</span>
+                    </button>
+                    <button type="button" class="cb-collapse-btn d-none d-lg-flex" t-on-click="this.toggleCodeSidebar">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17-5-5 5-5M18 17l-5-5 5-5"/></svg>
+                        <span class="cb-collapse-label">Collapse</span>
+                    </button>
+                </div>
+            </aside>
+            <div class="cb-sheet-backdrop d-md-none" t-if="this.cbSheet.open" t-on-click="this.closeCodeSheet"/>
+            <div class="cb-sheet d-md-none" t-if="this.cbSheet.open">
+                <div class="cb-sheet-handle"/>
+                <div class="cb-sheet-title"><t t-out="this.cbSheet.title"/></div>
+                <ul class="cb-sheet-list">
+                    <t t-foreach="this.cbSheet.items" t-as="item" t-key="item.id">
+                        <li t-if="item.group" class="cb-sheet-group"><t t-out="item.name"/></li>
+                        <li t-else="">
+                            <a class="cb-sheet-link" t-att-href="this.getMenuItemHref(item.menu)" t-on-click="(ev) => this.onCodeSheetItemClick(item, ev)">
+                                <t t-out="item.name"/>
+                            </a>
+                        </li>
+                    </t>
+                </ul>
+            </div>
+        </xpath>
+    </t>
+
+    <!-- Hamburger replaces the old apps dropdown -->
+    <t t-inherit="web.NavBar.AppsMenu" t-inherit-mode="extension">
+        <xpath expr="/*" position="replace">
+            <div class="o_navbar_apps_menu">
+            <button type="button" class="cb-menu-toggle" t-on-click="this.toggleCodeSidebar" aria-label="Toggle menu">
+                <svg class="d-md-none" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="14" rx="1.5"/><rect width="7" height="7" x="3" y="14" rx="1.5"/></svg>
+                <svg class="d-none d-md-inline" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+            </button>
+            </div>
+        </xpath>
+    </t>
+
+    <!-- Show avatar only in the user menu -->
+    <t t-inherit="web.UserMenu" t-inherit-mode="extension">
+        <xpath expr="//small[hasclass('oe_topbar_name')]" position="replace">
+            <div class="oe_topbar_name"/>
+        </xpath>
+    </t>
+</templates>
